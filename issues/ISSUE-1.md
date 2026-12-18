@@ -1,6 +1,6 @@
 # #1 Service foundation: POST /deliver contract, idempotent request handling, world clients, event acknowledgements, and tests
 
-- State: open
+- State: closed (by the commit with the trailer "Issue: #1" that changes this line)
 - Order: check-order-1
 - Run: 01a28905-8e70-7451-908b-cbd3d9bcf66d
 - Remote: https://github.com/DanielBasaznew/prd_71a4f0b073e334ad57e8/issues/1
