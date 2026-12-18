@@ -2,6 +2,7 @@ import http from "node:http";
 import { openStore } from "./store.js";
 import { createWorld } from "./world-clients.js";
 import { createHandler } from "./handler.js";
+import { createTicketHandler } from "./ticket-workflow.js";
 
 const send = (res, status, body) => {
   const text = JSON.stringify(body);
@@ -14,7 +15,7 @@ function validate(m) {
     typeof m.kind === "string" && typeof m.virtual_now === "string" && m.virtual_now;
 }
 
-export function createServer({ store, world, version = "0.0.0", ticketHandler = null }) {
+export function createServer({ store, world, version = "0.0.0", ticketHandler = createTicketHandler() }) {
   const handle = createHandler({ store, world, ticketHandler });
   return http.createServer(async (req, res) => {
     try {

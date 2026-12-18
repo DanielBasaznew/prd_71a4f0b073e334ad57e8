@@ -1,6 +1,6 @@
 # #2 ticket.created refund workflow: validation, capped refund, dedupe, merged tickets, reply and status, failure resume
 
-- State: open
+- State: closed (by the commit with the trailer "Issue: #2" that changes this line)
 - Order: check-order-1
 - Run: 01a28905-8e70-7451-908b-cbd3d9bcf66d
 - Remote: https://github.com/DanielBasaznew/prd_71a4f0b073e334ad57e8/issues/2

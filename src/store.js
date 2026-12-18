@@ -46,6 +46,7 @@ export function openStore(dir) {
     getLedger(key) { return s.getLedger.get(key) ?? null; },
     putLedger(key, e, now) { s.putLedger.run(key, e.ticket_id, e.order_id, e.idempotency_key, e.amount, now); },
     setRefundId(key, refundId) { s.setRefundId.run(refundId, key); },
+    setLedgerAmount(key, amount) { db.prepare("UPDATE ledger SET amount = ? WHERE request_key = ?").run(amount, key); },
     /** Returns true the first time a refund_id is seen. */
     recordSettlement(e, now) {
       if (s.getSettlement.get(e.refund_id)) return false;
