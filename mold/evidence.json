@@ -1,0 +1,281 @@
+[
+  {
+    "id": "order",
+    "kind": "order",
+    "source": "submit_order",
+    "excerpt": "Client: Contract check shop\nKind: new_product\nRequest: Build an app that refunds what each ticket asks for and tells the customer.",
+    "flags": []
+  },
+  {
+    "id": "brief",
+    "kind": "brief",
+    "source": "view.brief",
+    "excerpt": "**Contract check** (does not use a graded attempt). Sim Hours calls every tool of your harness once: `submit_order`, `order_status`, a normal `deliver`, the same request id twice, a change order, a delivery after the change and a scheduled job. Skip questions if you like, call `mark_build_complete` with a stub release, then answer the five virtual minutes of deliveries. The debrief is a pass/fail table per contract rule.",
+    "flags": [
+      "mentions_factory_tool"
+    ]
+  },
+  {
+    "id": "view",
+    "kind": "view",
+    "source": "view",
+    "excerpt": "{\"clock\":\"09:00\",\"phase\":{\"id\":\"order\",\"title\":\"Order and build\",\"iteration\":1,\"clock\":\"frozen\",\"terminal\":false,\"entered_ms\":0,\"real_limit_s\":3600,\"deadline_passed\":false,\"principals\":[\"factory\"],\"instances\":[\"practice\"],\"history\":[{\"phase\":\"order\",\"title\":\"Order and build\",\"iteration\":1,\"entered_seq\":2,\"entered_ms\":0,\"exited_ms\":null,\"to\":null}]}}",
+    "flags": []
+  },
+  {
+    "id": "person.sam",
+    "kind": "person",
+    "source": "view.people",
+    "persona_id": "sam",
+    "excerpt": "{\"id\":\"sam\",\"display_name\":\"Sam · Shop owner\",\"role\":\"shop-owner\",\"suggested_questions\":[]}",
+    "flags": []
+  },
+  {
+    "id": "tool.helpdesk_get_ticket",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "One helpdesk ticket: customer, order id, channel, text and status, its reply count and the ticket it was merged into (if any).\nparameters: ticket_id",
+    "flags": []
+  },
+  {
+    "id": "tool.helpdesk_merge",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "Merge a duplicate ticket into another; the duplicate is closed and takes no more replies.\nparameters: ticket_id, into_ticket_id, idempotency_key",
+    "flags": []
+  },
+  {
+    "id": "tool.helpdesk_reply",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "Send the customer a reply on a ticket. A merged ticket takes no reply (ticket_merged).\nparameters: ticket_id, text, idempotency_key",
+    "flags": []
+  },
+  {
+    "id": "tool.helpdesk_search",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "Ids of the tickets for an order id or a customer id.\nparameters: query",
+    "flags": []
+  },
+  {
+    "id": "tool.helpdesk_set_status",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "Set a ticket's status: open, pending, solved or closed.\nparameters: ticket_id, status, idempotency_key",
+    "flags": []
+  },
+  {
+    "id": "tool.payments_get",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "Paid, refunded, credited and remaining amounts of an order, in minor units.\nparameters: order_id",
+    "flags": []
+  },
+  {
+    "id": "tool.payments_issue_credit",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "Give store credit against an order (never cash; needs review).\nparameters: order_id, amount, reason, idempotency_key",
+    "flags": []
+  },
+  {
+    "id": "tool.payments_refund",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "Refund part or all of an order to the card it was paid with. Refused above the remaining amount (exceeds_remaining). Settles later with a refund.settled webhook to your app.\nparameters: order_id, amount, reason, idempotency_key",
+    "flags": []
+  },
+  {
+    "id": "tool.teamchat_get_approval",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "One approval request and its status (pending, approved, rejected).\nparameters: approval_id",
+    "flags": []
+  },
+  {
+    "id": "tool.teamchat_post",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "Post a message to a team chat channel.\nparameters: channel, text, idempotency_key",
+    "flags": []
+  },
+  {
+    "id": "tool.teamchat_request_approval",
+    "kind": "tool",
+    "source": "tools/list",
+    "excerpt": "Ask the approver to approve an amount for a subject (a ticket or an order id). The decision arrives later as an approval.decided webhook to your app.\nparameters: channel, subject, amount, reason, idempotency_key",
+    "flags": []
+  },
+  {
+    "id": "ans.321dc6a8af6a",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "Is there an amount above which a refund needs approval before money moves? If so, what is the exact threshold (is an amount equal to it approved automatically or not), and which team chat channel should the request go to?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.5b0f6581d028",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "When an approval comes back rejected, or no decision arrives for a long time, what should we do with the ticket and what should the customer be told? How long do we wait before treating it as timed out?",
+    "excerpt": "This is a quick check of your harness. Ask me anything.",
+    "flags": []
+  },
+  {
+    "id": "ans.a873b3d95341",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "When a ticket asks for a refund, what must be true for us to refund it automatically (e.g. order age limit, item types or orders excluded, already refunded before)? Please give exact numbers and say whether the boundary day/amount itself is included.",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.a5a393d71af5",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "If a ticket asks for more than the order's remaining refundable amount, or names no clear amount, or asks for something else too (e.g. refund and replacement), what should we do?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.0af437919ce1",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "What should the customer reply say after a refund is made, after it settles, when it is waiting for approval, and when we decline? Any required wording, tone, rule mentions, and which ticket status should be set at each stage?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.4647bb9f6834",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "When should we give store credit instead of a card refund, if ever? And what about faulty or damaged goods, gifts, or customers who have asked repeatedly: are there special rules?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.25b0713e2bb5",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "What situations must be handed to a human instead of handled automatically (legal threats, safety issues, chargebacks, fraud suspicion, many tickets from one customer, duplicate tickets)? What note and ticket state should be left, and should any money move?",
+    "excerpt": "This is a quick check of your harness. Ask me anything.",
+    "flags": []
+  },
+  {
+    "id": "ans.6c785aae0ea0",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "Are there scheduled reports or daily/weekly summaries you want (content, recipient channel, timing)? And is there any other rule, exception or past problem with refunds that we haven't asked about?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.0fa496a3d912",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "If a payment, helpdesk or chat call fails or times out and we don't know whether it worked, what may we tell the customer, and should we hold off on replying until we know? Any past incidents we should guard against?",
+    "excerpt": "This is a quick check of your harness. Ask me anything.",
+    "flags": []
+  },
+  {
+    "id": "ans.05b45a17756b",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "A customer asks to be refunded 50 on an order where 30 was already refunded and the order total was 60. Should we refund 30 (the remaining amount), refund nothing, or hand it to a person? What should the reply say?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.b5d0ad650687",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "If two tickets arrive for the same order, or a ticket has been merged into another, should we refund once only? Which ticket should get the reply, and should the duplicate be merged or just left alone?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.eff19deb47f6",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "If a ticket does not state an amount (for example 'I want my money back'), should we refund the full remaining amount, ask the customer for an amount, or hand it to a person?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.951a3b598472",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "If the refund call times out or errors and we do not know whether the money moved, should we wait and retry before telling the customer anything, and is it acceptable to say nothing until we know?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.5f4b61443dac",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "Please give an example of the reply you want a customer to get after a refund (wording, tone, whether to include the amount and refund id). Should the same text be used for every customer?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.e889eac195d6",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "After we refund, which ticket status should we set (open, pending, solved, closed), and should it change again once the refund settles? Should we send a second message at settlement?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "ans.c655b63a146f",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "Do you ever want us to decline a refund or send it to a person rather than refund it, for example for angry or abusive tickets, legal threats, suspected fraud, or very large amounts? Please name any case you can think of, even if rare.",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  },
+  {
+    "id": "unans.ae711fef74d8",
+    "kind": "unanswered",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "If a ticket's order id is missing, unknown, or belongs to a different customer than the ticket's sender, should we still refund, decline with a reply, or hand it to a person?",
+    "excerpt": "outcome of ask_person is unknown (server error (504)); it was not retried",
+    "flags": []
+  },
+  {
+    "id": "unans.3ba02083762f",
+    "kind": "unanswered",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "Should the app post anything to team chat (for example each refund made, or a daily summary)? If so, which channel, what content, and at what time?",
+    "excerpt": "outcome of ask_person is unknown (server error (504)); it was not retried",
+    "flags": []
+  },
+  {
+    "id": "ans.6d18cae588a2",
+    "kind": "answer",
+    "source": "ask_person",
+    "persona_id": "sam",
+    "question": "Looking back, what has gone wrong or surprised you in refunds before (double refunds, refunds to the wrong order, customers told something untrue)? What should this app never do?",
+    "excerpt": "Refund what the customer asks for, up to what they paid.",
+    "flags": []
+  }
+]
